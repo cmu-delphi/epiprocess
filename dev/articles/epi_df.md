@@ -428,9 +428,9 @@ flu_data
 #> * geo_type  = state
 #> * time_type = week
 #> * other_keys = age_group
-#> * as_of     = 2026-11-12 01:39:55.51495
+#> * as_of     = 2026-12-08 11:18:38.236802
 #> Latency (time between last available observation and epi_df's as_of, by time series):
-#> * latency  = 358 weeks
+#> * latency  = 362 weeks
 #> 
 #> # A tibble: 305 × 4
 #>   geo_value age_group time_value  rate
@@ -527,9 +527,9 @@ rate_overall_recalc_edf
 #> An `epi_df` object, 61 x 3 with metadata:
 #> * geo_type  = state
 #> * time_type = week
-#> * as_of     = 2026-11-12 01:39:55.51495
+#> * as_of     = 2026-12-08 11:18:38.236802
 #> Latency (time between last available observation and epi_df's as_of, by time series):
-#> * latency  = 358 weeks
+#> * latency  = 362 weeks
 #> 
 #> # A tibble: 61 × 3
 #>   geo_value time_value rate_overall_recalc
