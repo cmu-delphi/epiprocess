@@ -104,16 +104,22 @@ vorigin_offsets_to_versions <- function(vorigin_offsets, vorigin) {
 #'
 #' @keywords internal
 version_bound_to_vorigin_offset_bound <- function(version_bound, vorigin) {
-  if (is.na(version_bound)) version_bound
-  else versions_to_vorigin_offsets(version_bound, vorigin)
+  if (is.na(version_bound)) {
+    version_bound
+  } else {
+    versions_to_vorigin_offsets(version_bound, vorigin)
+  }
 }
 
 #' Inverse of [`version_bound_to_vorigin_offset_bound()`]
 #'
 #' @keywords internal
 vorigin_offset_bound_to_version_bound <- function(vorigin_offset_bound, vorigin) {
-  if (is.na(vorigin_offset_bound)) vorigin_offset_bound
-  else vorigin_offsets_to_versions(vorigin_offset_bound, vorigin)
+  if (is.na(vorigin_offset_bound)) {
+    vorigin_offset_bound
+  } else {
+    vorigin_offsets_to_versions(vorigin_offset_bound, vorigin)
+  }
 }
 
 #' Copy a `DT` of an `epi_archive`, replacing its `time_value` and `version` columns
@@ -218,7 +224,7 @@ from_vstretched_numeric_archive_info <- function(transformed_x, conversion) {
   }
   dtbl <- transformed_x$DT
   if (!is.numeric(dtbl$time_value) || is.object(dtbl$time_value) ||
-        !is.numeric(dtbl$version) || is.object(dtbl$version)) {
+    !is.numeric(dtbl$version) || is.object(dtbl$version)) {
     cli_abort("`transformed_x` must have bare numeric `time_value`s and `version`s")
   }
   vorigin <- conversion$vorigin

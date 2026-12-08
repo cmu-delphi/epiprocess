@@ -108,24 +108,36 @@ test_that("vec_approx_equal matches vec_equal on matrices (row-wise)", {
   # Row 1 equal; row 2 has a non-NA difference and an NA; row 3 differs only
   # with NAs; row 4 is a huge integer difference.
   large_int <- (.Machine$integer.max %/% 4L) * 3L
-  m1 <- matrix(c(1L, 2L,
-                 1L, NA,
-                 1L, NA,
-                 large_int, 1L),
-               4L, 2L, byrow = TRUE)
-  m2 <- matrix(c(1L, 2L,
-                 2L, NA, # only first entry differs, non-NA in both mats
-                 1L, 3L, # only second entry differs, non-NA in one mat
-                 -large_int, 1L), # only first entry differs, large int difference
-               4L, 2L, byrow = TRUE)
+  m1 <- matrix(
+    c(
+      1L, 2L,
+      1L, NA,
+      1L, NA,
+      large_int, 1L
+    ),
+    4L, 2L,
+    byrow = TRUE
+  )
+  m2 <- matrix(
+    c(
+      1L, 2L,
+      2L, NA, # only first entry differs, non-NA in both mats
+      1L, 3L, # only second entry differs, non-NA in one mat
+      -large_int, 1L
+    ), # only first entry differs, large int difference
+    4L, 2L,
+    byrow = TRUE
+  )
   for (na_equal in c(TRUE, FALSE)) {
     for (abs_tol in c(0, 1e-8)) {
       expected <- vctrs::vec_equal(m1, m2, na_equal = na_equal)
       expect_identical(vec_approx_equal(m1, m2, na_equal = na_equal, abs_tol = abs_tol), expected,
-                       info = glue::glue("na_equal = {na_equal}, abs_tol = {abs_tol}"))
+        info = glue::glue("na_equal = {na_equal}, abs_tol = {abs_tol}")
+      )
       # with double-type matrices instead:
       expect_identical(vec_approx_equal(m1 + 0, m2 + 0, na_equal = na_equal, abs_tol = abs_tol), expected,
-                       info = glue::glue("na_equal = {na_equal}, abs_tol = {abs_tol}"))
+        info = glue::glue("na_equal = {na_equal}, abs_tol = {abs_tol}")
+      )
       # with matrices wrapped inside of tibble-type columns:
       expect_identical(
         vec_approx_equal(tibble::tibble(m = m1), tibble::tibble(m = m2), na_equal = na_equal, abs_tol = abs_tol),
