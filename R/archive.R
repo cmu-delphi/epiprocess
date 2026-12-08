@@ -1017,7 +1017,7 @@ epix_pivot_wider <- function(x, names_from, values_from) {
 
     other_keys <- setdiff(x$other_keys, names_from)
     new_epi_archive(
-      as.data.table(df, key = c("geo_value", "time_value", other_keys, "version")),
+      as.data.table(df, key = c("geo_value", other_keys, "time_value", "version")),
       geo_type = x$geo_type,
       time_type = x$time_type,
       other_keys = other_keys,

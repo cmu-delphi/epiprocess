@@ -194,3 +194,27 @@ test_that("signal_format = 'as_is' skips all signal processing", {
   expect_setequal(names(df2), c("geo_value", "time_value", "signal", "value"))
   expect_false("signal" %in% attr(df2, "metadata")$other_keys)
 })
+
+test_that("archive pivot_wide with a remaining other_keys column produces a valid key", {
+  raw <- tidyr::expand_grid(
+    geo_value = "ak",
+    age_group = c("adult", "child"),
+    time_value = test_date + 1:3,
+    signal = c("cases", "deaths")
+  ) %>%
+    dplyr::mutate(version = time_value + 1, value = seq_len(dplyr::n()))
+
+  arch <- as_epi_archive(
+    raw,
+    other_keys = "age_group",
+    signal_format = "pivot_wide", signal_var = "signal"
+  )
+  expect_identical(arch$other_keys, "age_group")
+  expect_identical(
+    data.table::key(arch$DT),
+    c("geo_value", "age_group", "time_value", "version")
+  )
+  expect_setequal(names(arch$DT), c(key_colnames(arch), "cases", "deaths"))
+  expect_equal(nrow(arch$DT), 6L)
+  expect_no_error(validate_epi_archive(arch))
+})
