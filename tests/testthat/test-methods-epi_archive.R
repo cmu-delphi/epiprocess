@@ -325,3 +325,23 @@ test_that("filter.epi_archive works as expected", {
     ea2$DT[version <= time_value + as.difftime(1, units = "days"), ]
   )
 })
+
+test_that("filter.epi_archive works with other_keys", {
+  ea <- tibble::tibble(
+    geo_value = "ca",
+    age_group = rep(c("adult", "child"), each = 3),
+    time_value = rep(as.Date("2020-06-01") + 0:2, 2),
+    version = time_value + 1,
+    value = 1:6
+  ) %>%
+    as_epi_archive(other_keys = "age_group")
+
+  res <- ea %>% filter(time_value >= as.Date("2020-06-02"))
+  expect_identical(res$other_keys, "age_group")
+  expect_identical(
+    data.table::key(res$DT),
+    c("geo_value", "age_group", "time_value", "version")
+  )
+  expect_equal(res$DT$value, c(2:3, 5:6))
+  expect_no_error(validate_epi_archive(res))
+})
